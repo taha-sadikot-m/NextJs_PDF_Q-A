@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PDF Q&A Application
+
+A Next.js application that allows users to upload PDF documents and ask questions about their content using AI-powered retrieval and question answering.
+
+## Features
+
+- **User Authentication**: Simple credential-based authentication
+- **PDF Upload**: Upload and process PDF documents
+- **Text Extraction**: Extract text content from PDFs
+- **Vector Embeddings**: Generate embeddings using OpenAI API
+- **Vector Storage**: Store embeddings in Pinecone vector database
+- **Question Answering**: Ask questions and get AI-powered answers based on PDF content
+- **Responsive UI**: Clean and responsive user interface
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Authentication**: NextAuth.js
+- **PDF Processing**: pdf-parse
+- **AI**: OpenAI GPT-3.5-turbo and text-embedding-ada-002
+- **Vector Database**: Pinecone
+- **File Upload**: Multer
+
+## Setup Instructions
+
+### Prerequisites
+
+1. Node.js (v18 or later)
+2. npm or yarn
+3. OpenAI API key
+4. Pinecone account and API key
+
+### Installation
+
+1. Clone or navigate to the project directory
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env.local` file in the root directory with the following variables:
+   ```env
+   NEXTAUTH_SECRET=your-secret-key-here-replace-in-production
+   NEXTAUTH_URL=http://localhost:3000
+   
+   OPENAI_API_KEY=your-openai-api-key-here
+   PINECONE_API_KEY=your-pinecone-api-key-here
+   PINECONE_ENVIRONMENT=your-pinecone-environment-here
+   PINECONE_INDEX_NAME=pdf-embeddings
+   ```
+
+4. Set up Pinecone:
+   - Create a Pinecone account at [https://www.pinecone.io/](https://www.pinecone.io/)
+   - Create a new index with:
+     - Index Name: `pdf-embeddings` (or match your env variable)
+     - Dimensions: `1536` (for OpenAI text-embedding-ada-002)
+     - Metric: `cosine`
 
 ## Getting Started
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-First, run the development server:
+6. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Usage
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Authentication
+- Default credentials:
+  - Username: `admin`
+  - Password: `password123`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Uploading PDFs
+1. Sign in to the application
+2. Use the "Upload PDF Document" section
+3. Select a PDF file and click "Upload and Process PDF"
+4. Wait for the processing to complete
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Asking Questions
+1. After uploading a PDF, use the "Ask a Question" section
+2. Enter your question about the PDF content
+3. Click "Ask Question" to get an AI-powered answer
+4. View the answer along with source references
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `NEXTAUTH_SECRET` | Secret for NextAuth.js sessions | `your-secret-key` |
+| `NEXTAUTH_URL` | Base URL for authentication | `http://localhost:3000` |
+| `OPENAI_API_KEY` | OpenAI API key | `sk-...` |
+| `PINECONE_API_KEY` | Pinecone API key | `your-pinecone-key` |
+| `PINECONE_ENVIRONMENT` | Pinecone environment | `us-west1-gcp` |
+| `PINECONE_INDEX_NAME` | Pinecone index name | `pdf-embeddings` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Protected API routes with authentication
+- Session-based access control
+- File type validation for uploads
+- Secure credential handling
